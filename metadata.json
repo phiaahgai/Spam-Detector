@@ -1,0 +1,6 @@
+{
+  "name": "SpamGuard AI",
+  "description": "Your First Line of Defence Against Spam. AI-powered cybersecurity web application for detecting spam, phishing, scams, and suspicious messages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

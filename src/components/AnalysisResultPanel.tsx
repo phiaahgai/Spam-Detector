@@ -1,0 +1,253 @@
+import { useState } from 'react';
+import {
+  AlertTriangle,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Info,
+  ShieldAlert,
+  ShieldCheck,
+} from 'lucide-react';
+import type { ScanResult } from '../types.ts';
+import {
+  getClassificationMeta,
+  getRiskTextClass,
+} from '../lib/presentation.ts';
+import { formatScanDate } from '../lib/stats.ts';
+
+interface AnalysisResultPanelProps {
+  result: ScanResult;
+  compact?: boolean;
+}
+
+export function AnalysisResultPanel({
+  result,
+  compact = false,
+}: AnalysisResultPanelProps) {
+  const [factorsOpen, setFactorsOpen] = useState(!compact);
+  const meta = getClassificationMeta(result.classification);
+  const riskTextClass = getRiskTextClass(result.riskLevel);
+
+  const ClassificationIcon =
+    result.classification === 'SPAM'
+      ? ShieldAlert
+      : result.classification === 'SUSPICIOUS'
+        ? AlertTriangle
+        : ShieldCheck;
+
+  const flaggedCount = result.analyzedFactors.filter(
+    (factor) => factor.status === 'flagged'
+  ).length;
+
+  return (
+    <div className="space-y-6">
+      {/* Primary Verdict Summary */}
+      <div
+        className={`rounded-lg border p-5 sm:p-6 ${meta.borderClass} ${meta.surfaceClass}`}
+      >
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+          <div className="space-y-1.5">
+            <p className="text-xs font-medium text-slate-400">
+              Classification
+            </p>
+            <div className={`flex items-center gap-2.5 ${meta.textClass}`}>
+              <ClassificationIcon className="h-6 w-6 shrink-0" aria-hidden="true" />
+              <h3 className="font-display text-xl font-bold tracking-tight sm:text-2xl">
+                {meta.label}
+              </h3>
+            </div>
+            <p className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+              <span>{result.category}</span>
+              <span aria-hidden="true">·</span>
+              <span className="font-mono tabular-nums">
+                {formatScanDate(result.analyzedAt)}
+              </span>
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-6 sm:text-right">
+            <div>
+              <p className="text-xs font-medium text-slate-400">Risk Level</p>
+              <p className={`mt-1 font-mono text-lg font-semibold ${riskTextClass}`}>
+                {result.riskLevel}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs font-medium text-slate-400">
+                Confidence Score
+              </p>
+              <p className="mt-1 font-mono text-lg font-semibold text-white tabular-nums">
+                {result.confidenceScore}%
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Confidence indicator bar + calibration disclaimer */}
+        <div className="mt-5 space-y-2 border-t border-white/10 pt-4">
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-900/80">
+            <div
+              className={`h-full transition-all duration-300 ${meta.barClass}`}
+              style={{ width: `${result.confidenceScore}%` }}
+              role="progressbar"
+              aria-valuenow={result.confidenceScore}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label="AI confidence estimate"
+            />
+          </div>
+          <p className="flex items-start gap-1.5 text-xs leading-relaxed text-slate-400">
+            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+            <span>
+              Confidence is an AI-generated estimate, not a verified
+              probability. Automated assessments can be wrong—always verify
+              important or unexpected messages independently.
+            </span>
+          </p>
+        </div>
+      </div>
+
+      {/* Explanation */}
+      <section className="space-y-2 border-b border-[#1A2C46] pb-5">
+        <h4 className="font-display text-sm font-semibold text-white">
+          Explanation
+        </h4>
+        <p className="text-sm leading-relaxed text-slate-300">
+          {result.explanation}
+        </p>
+      </section>
+
+      {/* Warning Signs */}
+      <section className="space-y-3 border-b border-[#1A2C46] pb-5">
+        <div className="flex items-baseline justify-between gap-2">
+          <h4 className="font-display text-sm font-semibold text-white">
+            Detected Warning Signs
+          </h4>
+          <span className="font-mono text-xs text-slate-400 tabular-nums">
+            {result.warningSigns.length}{' '}
+            {result.warningSigns.length === 1 ? 'indicator' : 'indicators'}
+          </span>
+        </div>
+
+        {result.warningSigns.length > 0 ? (
+          <ul className="space-y-2.5">
+            {result.warningSigns.map((sign, index) => (
+              <li
+                key={`${index}-${sign.slice(0, 24)}`}
+                className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-200"
+              >
+                <AlertTriangle
+                  className={`mt-0.5 h-4 w-4 shrink-0 ${
+                    result.classification === 'SPAM'
+                      ? 'text-red-400'
+                      : 'text-amber-400'
+                  }`}
+                  aria-hidden="true"
+                />
+                <span>{sign}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="flex items-start gap-2.5 text-sm text-emerald-300">
+            <CheckCircle2
+              className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+              aria-hidden="true"
+            />
+            <span>
+              No obvious spam, phishing, or social engineering warning signs
+              were detected in this message.
+            </span>
+          </p>
+        )}
+      </section>
+
+      {/* Recommended Action & Security Advice */}
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <section className="rounded-lg border border-[#1A2C46] bg-[#0B1526] p-4">
+          <h4 className="font-display text-sm font-semibold text-white">
+            Recommended Action
+          </h4>
+          <p className="mt-2 text-sm leading-relaxed text-slate-300">
+            {result.recommendedAction}
+          </p>
+        </section>
+
+        <section className="rounded-lg border border-[#1A2C46] bg-[#0B1526] p-4">
+          <h4 className="font-display text-sm font-semibold text-white">
+            Security Advice
+          </h4>
+          <p className="mt-2 text-sm leading-relaxed text-slate-300">
+            {result.securityAdvice}
+          </p>
+        </section>
+      </div>
+
+      {/* Expandable 10-Factor Inspection Breakdown */}
+      {result.analyzedFactors.length > 0 && (
+        <section className="rounded-lg border border-[#1A2C46] bg-[#0B1526]">
+          <button
+            type="button"
+            onClick={() => setFactorsOpen((prev) => !prev)}
+            className="flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-4 px-4 py-3 text-left transition-colors hover:bg-[#0F1D33]"
+            aria-expanded={factorsOpen}
+          >
+            <div>
+              <span className="font-display text-sm font-semibold text-white">
+                Evaluation Breakdown
+              </span>
+              <span className="ml-2 font-mono text-xs text-slate-400 tabular-nums">
+                {flaggedCount} flagged · {result.analyzedFactors.length} criteria checked
+              </span>
+            </div>
+            {factorsOpen ? (
+              <ChevronUp className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+            )}
+          </button>
+
+          {factorsOpen && (
+            <div className="divide-y divide-[#1A2C46] border-t border-[#1A2C46]">
+              {result.analyzedFactors.map((factor, idx) => {
+                const statusLabel =
+                  factor.status === 'flagged'
+                    ? 'Flagged'
+                    : factor.status === 'uncertain'
+                      ? 'Uncertain'
+                      : 'Clear';
+                const statusColor =
+                  factor.status === 'flagged'
+                    ? 'text-red-400'
+                    : factor.status === 'uncertain'
+                      ? 'text-amber-400'
+                      : 'text-emerald-400';
+
+                return (
+                  <div
+                    key={`${idx}-${factor.name}`}
+                    className="flex flex-col justify-between gap-1.5 px-4 py-3 sm:flex-row sm:items-start sm:gap-6"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-medium text-slate-200">
+                        {factor.name}
+                      </p>
+                      <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
+                        {factor.detail}
+                      </p>
+                    </div>
+                    <span
+                      className={`shrink-0 font-mono text-xs font-medium sm:text-right ${statusColor}`}
+                    >
+                      {statusLabel}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      )}
+    </div>
+  );
+}
