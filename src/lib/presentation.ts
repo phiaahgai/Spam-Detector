@@ -17,29 +17,29 @@ export function getClassificationMeta(
       return {
         label: 'SPAM',
         shortLabel: 'Spam',
-        textClass: 'text-red-400',
-        surfaceClass: 'bg-red-950/35',
-        borderClass: 'border-red-900/60',
-        barClass: 'bg-red-500',
+        textClass: 'text-rose-700',
+        surfaceClass: 'bg-gradient-to-br from-pink-50 via-rose-50 to-white',
+        borderClass: 'border-rose-200',
+        barClass: 'bg-gradient-to-r from-pink-500 to-rose-500',
       };
     case 'SUSPICIOUS':
       return {
         label: 'SUSPICIOUS – Requires further verification',
         shortLabel: 'Suspicious',
-        textClass: 'text-amber-400',
-        surfaceClass: 'bg-amber-950/30',
-        borderClass: 'border-amber-900/60',
-        barClass: 'bg-amber-500',
+        textClass: 'text-amber-700',
+        surfaceClass: 'bg-gradient-to-br from-amber-50 via-orange-50/70 to-white',
+        borderClass: 'border-amber-200',
+        barClass: 'bg-gradient-to-r from-amber-400 to-orange-500',
       };
     case 'NOT SPAM':
     default:
       return {
         label: 'NOT SPAM',
         shortLabel: 'Not Spam',
-        textClass: 'text-emerald-400',
-        surfaceClass: 'bg-emerald-950/30',
-        borderClass: 'border-emerald-900/60',
-        barClass: 'bg-emerald-500',
+        textClass: 'text-emerald-700',
+        surfaceClass: 'bg-gradient-to-br from-emerald-50 via-teal-50/60 to-white',
+        borderClass: 'border-emerald-200',
+        barClass: 'bg-gradient-to-r from-emerald-400 to-teal-500',
       };
   }
 }
@@ -47,13 +47,13 @@ export function getClassificationMeta(
 export function getRiskTextClass(risk: RiskLevel): string {
   switch (risk) {
     case 'CRITICAL':
-      return 'text-red-300';
+      return 'text-rose-800';
     case 'HIGH':
-      return 'text-red-400';
+      return 'text-rose-600';
     case 'MEDIUM':
-      return 'text-amber-400';
+      return 'text-amber-600';
     case 'LOW':
     default:
-      return 'text-emerald-400';
+      return 'text-emerald-600';
   }
 }

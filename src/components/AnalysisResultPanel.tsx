@@ -43,11 +43,11 @@ export function AnalysisResultPanel({
     <div className="space-y-6">
       {/* Primary Verdict Summary */}
       <div
-        className={`rounded-lg border p-5 sm:p-6 ${meta.borderClass} ${meta.surfaceClass}`}
+        className={`rounded-2xl border p-5 shadow-sm sm:p-6 ${meta.borderClass} ${meta.surfaceClass}`}
       >
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
           <div className="space-y-1.5">
-            <p className="text-xs font-medium text-slate-400">
+            <p className="text-xs font-semibold text-[#6B5E86]">
               Classification
             </p>
             <div className={`flex items-center gap-2.5 ${meta.textClass}`}>
@@ -56,8 +56,8 @@ export function AnalysisResultPanel({
                 {meta.label}
               </h3>
             </div>
-            <p className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
-              <span>{result.category}</span>
+            <p className="flex flex-wrap items-center gap-2 text-xs text-[#6B5E86]">
+              <span className="font-medium">{result.category}</span>
               <span aria-hidden="true">·</span>
               <span className="font-mono tabular-nums">
                 {formatScanDate(result.analyzedAt)}
@@ -67,16 +67,16 @@ export function AnalysisResultPanel({
 
           <div className="grid grid-cols-2 gap-6 sm:text-right">
             <div>
-              <p className="text-xs font-medium text-slate-400">Risk Level</p>
-              <p className={`mt-1 font-mono text-lg font-semibold ${riskTextClass}`}>
+              <p className="text-xs font-semibold text-[#6B5E86]">Risk Level</p>
+              <p className={`mt-1 font-mono text-lg font-bold ${riskTextClass}`}>
                 {result.riskLevel}
               </p>
             </div>
             <div>
-              <p className="text-xs font-medium text-slate-400">
+              <p className="text-xs font-semibold text-[#6B5E86]">
                 Confidence Score
               </p>
-              <p className="mt-1 font-mono text-lg font-semibold text-white tabular-nums">
+              <p className="mt-1 font-mono text-lg font-bold text-[#231942] tabular-nums">
                 {result.confidenceScore}%
               </p>
             </div>
@@ -84,10 +84,10 @@ export function AnalysisResultPanel({
         </div>
 
         {/* Confidence indicator bar + calibration disclaimer */}
-        <div className="mt-5 space-y-2 border-t border-white/10 pt-4">
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-900/80">
+        <div className="mt-5 space-y-2.5 border-t border-black/5 pt-4">
+          <div className="h-2 w-full overflow-hidden rounded-full bg-white/90 shadow-inner">
             <div
-              className={`h-full transition-all duration-300 ${meta.barClass}`}
+              className={`h-full rounded-full transition-all duration-300 ${meta.barClass}`}
               style={{ width: `${result.confidenceScore}%` }}
               role="progressbar"
               aria-valuenow={result.confidenceScore}
@@ -96,8 +96,8 @@ export function AnalysisResultPanel({
               aria-label="AI confidence estimate"
             />
           </div>
-          <p className="flex items-start gap-1.5 text-xs leading-relaxed text-slate-400">
-            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+          <p className="flex items-start gap-1.5 text-xs leading-relaxed text-[#5B4E75]">
+            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-purple-500" aria-hidden="true" />
             <span>
               Confidence is an AI-generated estimate, not a verified
               probability. Automated assessments can be wrong—always verify
@@ -108,22 +108,22 @@ export function AnalysisResultPanel({
       </div>
 
       {/* Explanation */}
-      <section className="space-y-2 border-b border-[#1A2C46] pb-5">
-        <h4 className="font-display text-sm font-semibold text-white">
+      <section className="space-y-2 border-b border-purple-100 pb-5">
+        <h4 className="font-display text-sm font-bold text-[#231942]">
           Explanation
         </h4>
-        <p className="text-sm leading-relaxed text-slate-300">
+        <p className="text-sm leading-relaxed text-[#4C3F6B]">
           {result.explanation}
         </p>
       </section>
 
       {/* Warning Signs */}
-      <section className="space-y-3 border-b border-[#1A2C46] pb-5">
+      <section className="space-y-3 border-b border-purple-100 pb-5">
         <div className="flex items-baseline justify-between gap-2">
-          <h4 className="font-display text-sm font-semibold text-white">
+          <h4 className="font-display text-sm font-bold text-[#231942]">
             Detected Warning Signs
           </h4>
-          <span className="font-mono text-xs text-slate-400 tabular-nums">
+          <span className="font-mono text-xs text-[#6B5E86] tabular-nums">
             {result.warningSigns.length}{' '}
             {result.warningSigns.length === 1 ? 'indicator' : 'indicators'}
           </span>
@@ -134,13 +134,13 @@ export function AnalysisResultPanel({
             {result.warningSigns.map((sign, index) => (
               <li
                 key={`${index}-${sign.slice(0, 24)}`}
-                className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-200"
+                className="flex items-start gap-2.5 text-sm leading-relaxed text-[#3B2E58]"
               >
                 <AlertTriangle
                   className={`mt-0.5 h-4 w-4 shrink-0 ${
                     result.classification === 'SPAM'
-                      ? 'text-red-400'
-                      : 'text-amber-400'
+                      ? 'text-rose-500'
+                      : 'text-amber-500'
                   }`}
                   aria-hidden="true"
                 />
@@ -149,9 +149,9 @@ export function AnalysisResultPanel({
             ))}
           </ul>
         ) : (
-          <p className="flex items-start gap-2.5 text-sm text-emerald-300">
+          <p className="flex items-start gap-2.5 text-sm font-medium text-emerald-700">
             <CheckCircle2
-              className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+              className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500"
               aria-hidden="true"
             />
             <span>
@@ -163,21 +163,21 @@ export function AnalysisResultPanel({
       </section>
 
       {/* Recommended Action & Security Advice */}
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <section className="rounded-lg border border-[#1A2C46] bg-[#0B1526] p-4">
-          <h4 className="font-display text-sm font-semibold text-white">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <section className="card-soft rounded-2xl p-5">
+          <h4 className="font-display text-sm font-bold text-purple-900">
             Recommended Action
           </h4>
-          <p className="mt-2 text-sm leading-relaxed text-slate-300">
+          <p className="mt-2 text-sm leading-relaxed text-[#4C3F6B]">
             {result.recommendedAction}
           </p>
         </section>
 
-        <section className="rounded-lg border border-[#1A2C46] bg-[#0B1526] p-4">
-          <h4 className="font-display text-sm font-semibold text-white">
+        <section className="card-soft rounded-2xl p-5">
+          <h4 className="font-display text-sm font-bold text-purple-900">
             Security Advice
           </h4>
-          <p className="mt-2 text-sm leading-relaxed text-slate-300">
+          <p className="mt-2 text-sm leading-relaxed text-[#4C3F6B]">
             {result.securityAdvice}
           </p>
         </section>
@@ -185,30 +185,30 @@ export function AnalysisResultPanel({
 
       {/* Expandable 10-Factor Inspection Breakdown */}
       {result.analyzedFactors.length > 0 && (
-        <section className="rounded-lg border border-[#1A2C46] bg-[#0B1526]">
+        <section className="card-soft overflow-hidden rounded-2xl">
           <button
             type="button"
             onClick={() => setFactorsOpen((prev) => !prev)}
-            className="flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-4 px-4 py-3 text-left transition-colors hover:bg-[#0F1D33]"
+            className="flex min-h-[52px] w-full cursor-pointer items-center justify-between gap-4 px-5 py-3.5 text-left transition-colors hover:bg-purple-50/60"
             aria-expanded={factorsOpen}
           >
             <div>
-              <span className="font-display text-sm font-semibold text-white">
+              <span className="font-display text-sm font-bold text-[#231942]">
                 Evaluation Breakdown
               </span>
-              <span className="ml-2 font-mono text-xs text-slate-400 tabular-nums">
+              <span className="ml-2 font-mono text-xs text-[#6B5E86] tabular-nums">
                 {flaggedCount} flagged · {result.analyzedFactors.length} criteria checked
               </span>
             </div>
             {factorsOpen ? (
-              <ChevronUp className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+              <ChevronUp className="h-4 w-4 shrink-0 text-purple-500" aria-hidden="true" />
             ) : (
-              <ChevronDown className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+              <ChevronDown className="h-4 w-4 shrink-0 text-purple-500" aria-hidden="true" />
             )}
           </button>
 
           {factorsOpen && (
-            <div className="divide-y divide-[#1A2C46] border-t border-[#1A2C46]">
+            <div className="divide-y divide-purple-100 border-t border-purple-100 bg-white">
               {result.analyzedFactors.map((factor, idx) => {
                 const statusLabel =
                   factor.status === 'flagged'
@@ -218,26 +218,26 @@ export function AnalysisResultPanel({
                       : 'Clear';
                 const statusColor =
                   factor.status === 'flagged'
-                    ? 'text-red-400'
+                    ? 'text-rose-600'
                     : factor.status === 'uncertain'
-                      ? 'text-amber-400'
-                      : 'text-emerald-400';
+                      ? 'text-amber-600'
+                      : 'text-emerald-600';
 
                 return (
                   <div
                     key={`${idx}-${factor.name}`}
-                    className="flex flex-col justify-between gap-1.5 px-4 py-3 sm:flex-row sm:items-start sm:gap-6"
+                    className="flex flex-col justify-between gap-1.5 px-5 py-3.5 sm:flex-row sm:items-start sm:gap-6"
                   >
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium text-slate-200">
+                      <p className="text-sm font-semibold text-[#231942]">
                         {factor.name}
                       </p>
-                      <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
+                      <p className="mt-0.5 text-xs leading-relaxed text-[#5B4E75]">
                         {factor.detail}
                       </p>
                     </div>
                     <span
-                      className={`shrink-0 font-mono text-xs font-medium sm:text-right ${statusColor}`}
+                      className={`shrink-0 font-mono text-xs font-semibold sm:text-right ${statusColor}`}
                     >
                       {statusLabel}
                     </span>

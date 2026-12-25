@@ -6,6 +6,7 @@ import {
   Globe,
   Loader2,
   ScanSearch,
+  ShieldCheck,
 } from 'lucide-react';
 import type { PageId, ScanRecord, ScanResult } from '../types.ts';
 import { SAMPLE_MESSAGES, SUPPORTED_LANGUAGES } from '../data/samples.ts';
@@ -14,6 +15,7 @@ import { AnalysisResultPanel } from './AnalysisResultPanel.tsx';
 
 const MAX_LENGTH = 5000;
 const MIN_LENGTH = 3;
+const ROBOT_IMAGE = '/src/assets/images/ai_robot_mascot_1798210120514.jpg';
 
 interface ScannerViewProps {
   onScanComplete: (record: ScanRecord) => void;
@@ -26,6 +28,7 @@ export function ScannerView({ onScanComplete, onNavigate }: ScannerViewProps) {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [currentResult, setCurrentResult] = useState<ScanResult | null>(null);
+  const [robotImgError, setRobotImgError] = useState(false);
   const [activeSampleGroup, setActiveSampleGroup] = useState<
     'All' | 'Spam & Phishing' | 'Regional Scams' | 'Legitimate'
   >('All');
@@ -147,31 +150,47 @@ export function ScannerView({ onScanComplete, onNavigate }: ScannerViewProps) {
 
   return (
     <div className="space-y-8">
-      <div className="space-y-1.5">
-        <h1 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-          Message Scanner
-        </h1>
-        <p className="max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
-          Paste any SMS, email, WhatsApp, or social media message below. Our AI
-          analyses intent, context, links, and social engineering tactics rather
-          than simple keyword matching.
-        </p>
+      {/* Scanner Intro Banner with cute AI Robot */}
+      <div className="flex flex-col items-start justify-between gap-5 rounded-3xl border border-purple-100 bg-gradient-to-r from-pink-50 via-purple-50 to-sky-50 p-6 shadow-sm sm:flex-row sm:items-center">
+        <div className="space-y-1.5">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-[#231942] sm:text-3xl">
+            Message Scanner
+          </h1>
+          <p className="max-w-2xl text-sm leading-relaxed text-[#5B4E75] sm:text-base">
+            Paste any SMS, email, WhatsApp, or social media message below. Our
+            AI analyses intent, context, links, and social engineering tactics
+            rather than simple keyword matching.
+          </p>
+        </div>
+        {!robotImgError ? (
+          <img
+            src={ROBOT_IMAGE}
+            alt="Cute SpamGuard AI robot assistant"
+            referrerPolicy="no-referrer"
+            onError={() => setRobotImgError(true)}
+            className="animate-gentle-float hidden h-24 w-24 shrink-0 rounded-2xl border border-white object-cover shadow-md sm:block"
+          />
+        ) : (
+          <span className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500 to-purple-600 text-white sm:flex">
+            <ShieldCheck className="h-8 w-8" aria-hidden="true" />
+          </span>
+        )}
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Left column: Input workspace + result */}
         <div className="space-y-6 lg:col-span-8">
-          <div className="rounded-lg border border-[#1A2C46] bg-[#0B1526] p-5 sm:p-6">
+          <div className="card-soft rounded-2xl p-5 sm:p-6">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
               <label
                 htmlFor="message-input"
-                className="font-display text-sm font-semibold text-white"
+                className="font-display text-sm font-bold text-[#231942]"
               >
                 Message Content
               </label>
 
-              <div className="flex items-center gap-2 text-xs text-slate-400">
-                <Globe className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-xs text-[#5B4E75]">
+                <Globe className="h-3.5 w-3.5 shrink-0 text-purple-500" aria-hidden="true" />
                 <label htmlFor="language-select" className="sr-only">
                   Analysis language
                 </label>
@@ -180,7 +199,7 @@ export function ScannerView({ onScanComplete, onNavigate }: ScannerViewProps) {
                   value={language}
                   onChange={(e) => setLanguage(e.target.value)}
                   disabled={isAnalyzing}
-                  className="cursor-pointer rounded border border-[#1A2C46] bg-[#060D1A] px-2.5 py-1 text-xs text-slate-200 disabled:opacity-60"
+                  className="cursor-pointer rounded-lg border border-purple-200 bg-white px-2.5 py-1 text-xs font-medium text-[#231942] disabled:opacity-60"
                 >
                   {SUPPORTED_LANGUAGES.map((lang) => (
                     <option
@@ -207,13 +226,13 @@ export function ScannerView({ onScanComplete, onNavigate }: ScannerViewProps) {
               rows={8}
               maxLength={MAX_LENGTH + 100}
               placeholder="Paste your suspicious message here for AI analysis..."
-              className="w-full resize-y rounded-md border border-[#1A2C46] bg-[#060D1A] px-4 py-3.5 text-sm leading-relaxed text-slate-100 placeholder:text-slate-500 focus:border-sky-500 focus:outline-none disabled:opacity-60"
+              className="w-full resize-y rounded-xl border border-purple-200 bg-[#FDFBFF] px-4 py-3.5 text-sm leading-relaxed text-[#231942] placeholder:text-[#8E7FA8] focus:border-fuchsia-500 focus:outline-none focus:ring-2 focus:ring-pink-200 disabled:opacity-60"
             />
 
-            <div className="mt-3 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <p
                 className={`font-mono text-xs tabular-nums ${
-                  charCount > MAX_LENGTH ? 'text-red-400' : 'text-slate-400'
+                  charCount > MAX_LENGTH ? 'font-semibold text-rose-600' : 'text-[#6B5E86]'
                 }`}
               >
                 {charCount.toLocaleString()} / {MAX_LENGTH.toLocaleString()}{' '}
@@ -225,7 +244,7 @@ export function ScannerView({ onScanComplete, onNavigate }: ScannerViewProps) {
                   type="button"
                   onClick={handleClear}
                   disabled={isAnalyzing || (message.length === 0 && !currentResult && !error)}
-                  className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-md border border-[#1A2C46] px-4 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-[#0F1D33] hover:text-white disabled:cursor-not-allowed disabled:opacity-45"
+                  className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-xl border border-purple-200 bg-white px-4 py-2 text-sm font-medium text-purple-800 transition-colors hover:bg-purple-50 disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   <Eraser className="h-4 w-4" aria-hidden="true" />
                   Clear
@@ -235,7 +254,7 @@ export function ScannerView({ onScanComplete, onNavigate }: ScannerViewProps) {
                   type="button"
                   onClick={handleAnalyse}
                   disabled={isAnalyzing || trimmedLength === 0}
-                  className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-md bg-blue-600 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="btn-gradient inline-flex min-h-[42px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-xl px-5 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isAnalyzing ? (
                     <>
@@ -257,17 +276,17 @@ export function ScannerView({ onScanComplete, onNavigate }: ScannerViewProps) {
           {error && (
             <div
               role="alert"
-              className="flex items-start gap-3 rounded-lg border border-red-900/70 bg-red-950/35 px-4 py-3.5 text-sm text-red-200"
+              className="flex items-start gap-3 rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-800 shadow-sm"
             >
               <AlertCircle
-                className="mt-0.5 h-5 w-5 shrink-0 text-red-400"
+                className="mt-0.5 h-5 w-5 shrink-0 text-rose-500"
                 aria-hidden="true"
               />
               <div className="space-y-1">
-                <p className="font-semibold text-red-300">
+                <p className="font-bold text-rose-900">
                   Analysis could not be completed
                 </p>
-                <p className="text-red-200/90">{error}</p>
+                <p className="text-rose-800/90">{error}</p>
               </div>
             </div>
           )}
@@ -277,23 +296,42 @@ export function ScannerView({ onScanComplete, onNavigate }: ScannerViewProps) {
             <div
               role="status"
               aria-live="polite"
-              className="rounded-lg border border-[#1A2C46] bg-[#0B1526] p-6"
+              className="card-soft rounded-2xl p-6"
             >
-              <div className="flex items-center gap-3">
-                <Loader2
-                  className="h-5 w-5 animate-spin text-sky-400"
-                  aria-hidden="true"
-                />
-                <p className="font-display text-sm font-semibold text-white">
-                  Analysing message context and risk indicators…
-                </p>
+              <div className="flex items-center gap-4">
+                {!robotImgError ? (
+                  <img
+                    src={ROBOT_IMAGE}
+                    alt=""
+                    aria-hidden="true"
+                    referrerPolicy="no-referrer"
+                    onError={() => setRobotImgError(true)}
+                    className="h-14 w-14 shrink-0 rounded-xl object-cover"
+                  />
+                ) : (
+                  <Loader2
+                    className="h-6 w-6 animate-spin text-fuchsia-600"
+                    aria-hidden="true"
+                  />
+                )}
+                <div className="flex-1 space-y-1">
+                  <div className="flex items-center gap-2">
+                    <Loader2
+                      className="h-4 w-4 animate-spin text-fuchsia-600"
+                      aria-hidden="true"
+                    />
+                    <p className="font-display text-sm font-bold text-[#231942]">
+                      Analysing message context and risk indicators…
+                    </p>
+                  </div>
+                  <p className="text-xs leading-relaxed text-[#5B4E75]">
+                    Checking links, urgency cues, impersonation signals,
+                    credential requests, and regional scam patterns.
+                  </p>
+                </div>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                Checking links, urgency cues, impersonation signals, credential
-                requests, and regional scam patterns.
-              </p>
-              <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-[#14243D]">
-                <div className="animate-scan-bar h-full w-2/5 rounded-full bg-sky-500" />
+              <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-purple-100">
+                <div className="animate-scan-bar h-full w-2/5 rounded-full bg-gradient-to-r from-pink-500 via-fuchsia-500 to-sky-400" />
               </div>
             </div>
           )}
@@ -302,13 +340,13 @@ export function ScannerView({ onScanComplete, onNavigate }: ScannerViewProps) {
           {currentResult && !isAnalyzing && (
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="font-display text-lg font-semibold text-white">
+                <h2 className="font-display text-lg font-bold text-[#231942]">
                   AI Analysis Result
                 </h2>
                 <button
                   type="button"
                   onClick={() => onNavigate('history')}
-                  className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap text-xs font-medium text-sky-400 transition-colors hover:text-sky-300"
+                  className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-purple-700 transition-colors hover:text-pink-600"
                 >
                   Saved to Scan History
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -321,17 +359,17 @@ export function ScannerView({ onScanComplete, onNavigate }: ScannerViewProps) {
 
         {/* Right column: Realistic sample test messages */}
         <aside className="space-y-4 lg:col-span-4">
-          <div className="rounded-lg border border-[#1A2C46] bg-[#0B1526] p-5">
-            <h2 className="font-display text-base font-semibold text-white">
+          <div className="card-soft rounded-2xl p-5">
+            <h2 className="font-display text-base font-bold text-[#231942]">
               Sample Messages
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-slate-400">
-              Select an example to load it into the scanner and test how the AI
+            <p className="mt-1 text-xs leading-relaxed text-[#5B4E75]">
+              Select an example to load it into the scanner and see how the AI
               distinguishes scams from legitimate communication.
             </p>
 
             {/* Interactive filter controls */}
-            <div className="mt-4 flex flex-wrap gap-1 rounded-md bg-[#060D1A] p-1">
+            <div className="mt-4 flex flex-wrap gap-1 rounded-xl bg-purple-50 p-1">
               {(
                 ['All', 'Spam & Phishing', 'Regional Scams', 'Legitimate'] as const
               ).map((group) => (
@@ -339,10 +377,10 @@ export function ScannerView({ onScanComplete, onNavigate }: ScannerViewProps) {
                   key={group}
                   type="button"
                   onClick={() => setActiveSampleGroup(group)}
-                  className={`cursor-pointer whitespace-nowrap rounded px-2.5 py-1 text-xs font-medium transition-colors ${
+                  className={`cursor-pointer whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all ${
                     activeSampleGroup === group
-                      ? 'bg-[#14243D] text-white'
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'bg-white text-purple-800 shadow-sm'
+                      : 'text-[#6B5E86] hover:text-purple-700'
                   }`}
                 >
                   {group === 'Spam & Phishing' ? 'Phishing' : group === 'Regional Scams' ? 'Regional' : group}
@@ -350,7 +388,7 @@ export function ScannerView({ onScanComplete, onNavigate }: ScannerViewProps) {
               ))}
             </div>
 
-            <div className="mt-4 divide-y divide-[#1A2C46]">
+            <div className="mt-4 divide-y divide-purple-100">
               {filteredSamples.map((sample) => (
                 <button
                   key={sample.id}
@@ -360,16 +398,16 @@ export function ScannerView({ onScanComplete, onNavigate }: ScannerViewProps) {
                   className="group block w-full cursor-pointer py-3.5 text-left transition-colors first:pt-1 last:pb-1 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-sm font-medium text-slate-100 transition-colors group-hover:text-sky-300">
+                    <span className="text-sm font-semibold text-[#231942] transition-colors group-hover:text-fuchsia-600">
                       {sample.title}
                     </span>
                     <span
-                      className={`shrink-0 text-[11px] font-medium ${
+                      className={`shrink-0 text-[11px] font-semibold ${
                         sample.group === 'Legitimate'
-                          ? 'text-emerald-400'
+                          ? 'text-emerald-600'
                           : sample.group === 'Regional Scams'
-                            ? 'text-amber-400'
-                            : 'text-red-400'
+                            ? 'text-amber-600'
+                            : 'text-rose-600'
                       }`}
                     >
                       {sample.group === 'Legitimate'
@@ -379,7 +417,7 @@ export function ScannerView({ onScanComplete, onNavigate }: ScannerViewProps) {
                           : 'Scam'}
                     </span>
                   </div>
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-400">
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#5B4E75]">
                     {sample.text}
                   </p>
                 </button>

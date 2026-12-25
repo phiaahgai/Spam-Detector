@@ -73,7 +73,7 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#060D1A] text-slate-100">
+    <div className="flex min-h-screen flex-col text-[#231942]">
       <Header activePage={activePage} onNavigate={handleNavigate} />
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
@@ -118,17 +118,17 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 flex max-w-sm items-center gap-2.5 rounded-lg border border-emerald-900/70 bg-[#0B1526] px-4 py-3 text-sm text-emerald-200 shadow-xl"
+          className="fixed bottom-5 right-5 z-50 flex max-w-sm items-center gap-2.5 rounded-2xl border border-emerald-200 bg-white px-4 py-3 text-sm font-medium text-emerald-800 shadow-[0_12px_30px_-8px_rgba(147,51,234,0.22)]"
         >
           <CheckCircle2
-            className="h-4 w-4 shrink-0 text-emerald-400"
+            className="h-4 w-4 shrink-0 text-emerald-500"
             aria-hidden="true"
           />
           <span className="flex-1">{notice}</span>
           <button
             type="button"
             onClick={() => setNotice(null)}
-            className="cursor-pointer text-slate-400 transition-colors hover:text-white"
+            className="cursor-pointer text-[#6B5E86] transition-colors hover:text-[#231942]"
             aria-label="Dismiss notification"
           >
             <X className="h-4 w-4" aria-hidden="true" />

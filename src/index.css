@@ -5,27 +5,37 @@
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-canvas: #060D1A;
-  --color-surface: #0B1526;
-  --color-surface-elevated: #0F1D33;
-  --color-surface-hover: #14243D;
-  --color-border-subtle: #1A2C46;
-  --color-border-strong: #274066;
+  --color-canvas: #FCF7FF;
+  --color-surface: #FFFFFF;
+  --color-surface-tint: #FAF5FF;
+  --color-border-soft: #EDE9FE;
+  --color-border-pink: #FBCFE8;
 
-  --color-accent: #2563EB;
-  --color-accent-hover: #3B82F6;
+  --color-ink: #231942;
+  --color-ink-muted: #5B4E75;
 
-  --color-safe: #34D399;
-  --color-spam: #F87171;
-  --color-suspicious: #FBBF24;
+  --color-brand-pink: #EC4899;
+  --color-brand-purple: #9333EA;
+  --color-brand-violet: #8B5CF6;
+  --color-brand-sky: #38BDF8;
 }
 
 @layer base {
   html {
-    background-color: #060D1A;
-    color: #F1F5F9;
+    background-color: #FCF7FF;
+    color: #231942;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+  }
+
+  body {
+    background-image:
+      radial-gradient(at 0% 0%, #FCE7F3 0px, transparent 48%),
+      radial-gradient(at 100% 0%, #E0F2FE 0px, transparent 42%),
+      radial-gradient(at 80% 90%, #F3E8FF 0px, transparent 46%),
+      radial-gradient(at 12% 85%, #FDF2F8 0px, transparent 42%);
+    background-attachment: fixed;
+    min-height: 100vh;
   }
 
   h1, h2, h3, h4 {
@@ -34,11 +44,11 @@
   }
 
   button, a, textarea, input, select {
-    outline-color: #3B82F6;
+    outline-color: #A855F7;
   }
 
   *:focus-visible {
-    outline: 2px solid #3B82F6;
+    outline: 2px solid #A855F7;
     outline-offset: 2px;
   }
 
@@ -58,6 +68,31 @@
   font-variant-numeric: tabular-nums;
 }
 
+.card-soft {
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid #EDE9FE;
+  box-shadow: 0 10px 30px -12px rgba(147, 51, 234, 0.12),
+    0 2px 8px -2px rgba(236, 72, 153, 0.06);
+}
+
+.btn-gradient {
+  background-image: linear-gradient(135deg, #EC4899 0%, #C026D3 52%, #7C3AED 100%);
+  box-shadow: 0 8px 20px -8px rgba(192, 38, 211, 0.45);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms ease;
+}
+
+.btn-gradient:hover:not(:disabled) {
+  filter: brightness(1.04);
+  box-shadow: 0 12px 24px -8px rgba(192, 38, 211, 0.52);
+  transform: translateY(-1px);
+}
+
+.btn-gradient:active:not(:disabled) {
+  transform: translateY(0);
+}
+
 @keyframes scanShimmer {
   0% {
     transform: translateX(-100%);
@@ -68,5 +103,18 @@
 }
 
 .animate-scan-bar {
-  animation: scanShimmer 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation: scanShimmer 1.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 4.2s ease-in-out infinite;
 }
